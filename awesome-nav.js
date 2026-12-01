@@ -133,7 +133,12 @@ ${this.tagName}:has(.${this.classes.primary}) a[href]:not(.${this.classes.primar
 			AwesomeNav.wrapInnerText(el);
 		}
 
-		this.podcastLink?.insertAdjacentElement("beforebegin", this.getSpacer());
+		let podcast = this.podcastLink;
+		let spacer = this.getSpacer();
+		// Leave server-rendered markup untouched so DOM-diffing reloads still pair nodes.
+		if(podcast && podcast.previousElementSibling !== spacer) {
+			podcast.insertAdjacentElement("beforebegin", spacer);
+		}
 	}
 
 	getSpacer() {
